@@ -510,18 +510,6 @@ html[dir="ltr"] .foot-col a:hover{transform:translateX(4px)}
 
 
 /* background music toggle */
-.gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 40%,#10224a,#070c18 70%);transition:opacity .7s,visibility .7s}
-.gate.out{opacity:0;visibility:hidden}
-html.gated,html.gated body{overflow:hidden}
-.gate-in{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px;text-align:center}
-.gate-in img{width:120px;height:auto;animation:gpulse 2.4s ease-in-out infinite}
-@keyframes gpulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 24px #3b9bff)}}
-.gate-btn{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 30px;border-radius:999px;border:0;cursor:pointer;font-weight:600;font-size:1.05rem;color:#fff;background:linear-gradient(100deg,#0071b5,#3b9bff 50%,#a78bfa);box-shadow:0 18px 40px -16px #3b9bff}
-.gate-btn .eq{display:inline-flex;align-items:flex-end;gap:3px;height:16px}
-.gate-btn .eq i{width:3px;background:#fff;border-radius:2px;animation:eq 1s ease-in-out infinite}
-.gate-btn .eq i:nth-child(2){animation-delay:.2s}.gate-btn .eq i:nth-child(3){animation-delay:.4s}
-@keyframes eq{0%,100%{height:4px}50%{height:16px}}
-.gate-skip{background:none;border:0;color:#8e9bb4;font-size:.85rem;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .music{position:fixed;z-index:65;bottom:calc(18px + env(safe-area-inset-bottom,0px));inset-inline-end:max(18px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:10px;height:48px;padding:0 16px 0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--g1) 45%,var(--line));background:color-mix(in srgb,var(--panel) 80%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--text);cursor:pointer;font-size:.85rem;font-weight:600;box-shadow:0 14px 34px -14px color-mix(in srgb,var(--g1) 60%,transparent);transition:transform .25s,border-color .25s,opacity .3s}
 .music:hover{transform:translateY(-2px);border-color:var(--g1)}
 .music .eq{display:flex;align-items:flex-end;gap:3px;height:18px;width:22px}
@@ -636,6 +624,36 @@ html[dir="ltr"] .cl-head h2,html[dir="ltr"] .cl figcaption b{font-family:'Alexan
 .cl figcaption span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
 @media(max-width:700px){.cl{width:184px;padding:8px;border-radius:16px}.cl-logo{height:118px;padding:12px 14px}.cl-logo img{max-height:84px}.cl-logo img.big{max-height:100px}.cl-photo .cl-logo img{width:96px;height:96px}.cl-marquee{--gap:12px}.cl-track{animation-duration:30s}}
 @media(prefers-reduced-motion:reduce){.cl-track{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding-inline:16px}.cl-marquee{mask-image:none;-webkit-mask-image:none}.cl-track [aria-hidden]{display:none}}
+
+/* ===== formal typography: white headings only, calmer sizes ===== */
+:root{--head:#ffffff}
+:root[data-theme="light"]{--head:#0a0e14}
+.hero h1,.sec-head h2,.lab-copy h2,.contact h2,.cl-head h2,#digital h3{color:var(--head)}
+.hero h1{font-size:clamp(1.45rem,2.6vw,2.3rem);line-height:1.65;font-weight:700}
+@media(max-width:620px){.hero h1{font-size:clamp(1.3rem,5.6vw,1.6rem);line-height:1.7}}
+html[dir="ltr"] .hero h1{font-size:clamp(1.8rem,3.2vw,2.8rem);line-height:1.12}
+.hero h1 em,.sec-head h2 em,.contact h2 em{font-style:normal;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;-webkit-text-fill-color:currentColor;animation:none;font-weight:500;text-shadow:none}
+.sec-head h2,.lab-copy h2{font-size:clamp(1.35rem,2.3vw,1.95rem);line-height:1.65;font-weight:700}
+.contact h2{font-size:clamp(1.45rem,2.6vw,2.15rem);line-height:1.6}
+html[dir="ltr"] .sec-head h2,html[dir="ltr"] .lab-copy h2,html[dir="ltr"] .contact h2{line-height:1.2}
+.cl-head h2{font-size:clamp(1.3rem,2.1vw,1.75rem)}
+.cl-head h2::after{display:none}
+#digital h3{font-size:clamp(1.15rem,1.9vw,1.5rem);line-height:1.6}
+.label{display:inline-flex;align-items:center;gap:10px;color:color-mix(in srgb,var(--text) 66%,transparent);font-size:.85rem;font-weight:500}
+.label::before{content:"";width:22px;height:1px;background:currentColor;opacity:.7}
+.fact b{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--head);-webkit-text-fill-color:currentColor}
+.ind .bar{background:#fff;opacity:.85}
+.ind h4{font-size:1.15rem}
+.proof{align-items:start}
+.svc h3 small{color:color-mix(in srgb,var(--text) 55%,transparent)!important}
+.step .n{-webkit-text-stroke:1.2px color-mix(in srgb,var(--text) 70%,transparent);opacity:.7}
+@media(max-width:900px){.contact{grid-template-columns:minmax(0,1fr)}}
+.socials{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:420px){.socials{grid-template-columns:minmax(0,1fr)}.socials .social:last-child:nth-child(odd){grid-column:auto}}
+.social small{overflow-wrap:normal;word-break:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:620px){.hero-eyebrow{height:auto;min-height:34px;padding:7px 14px;font-size:.78rem;line-height:1.6;max-width:100%}}
+.foot-bottom{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.svc-pills span{border-color:color-mix(in srgb,var(--text) 18%,transparent);background:color-mix(in srgb,var(--text) 5%,transparent)}
 </style>
 
 <header>
@@ -839,7 +857,7 @@ html[dir="ltr"] .cl-head h2,html[dir="ltr"] .cl figcaption b{font-family:'Alexan
       <p data-en="Each sector sells differently. We bring what worked in one to sharpen the next." data-k="t45">كل قطاع له طريقة بيع مختلفة. ننقل ما نجح في قطاع لنرفع مستوى الآخر.</p>
     </div>
     <div class="inds">
-      <a class="ind" data-c="fashion" href="#work" data-filter="fashion"><img src="m/img06.jpeg" alt="" loading="lazy"><span class="bar"></span><h4 data-en="Fashion & abayas" data-k="t46">الأزياء والعبايات</h4><p data-en="Runway-style visuals and launch reels" data-k="t47">لقطات بأسلوب العروض وريلز الإطلاق</p></a>
+      <a class="ind" data-c="fashion" href="#work" data-filter="fashion"><img src="m/img05.jpeg" alt="" loading="lazy"><span class="bar"></span><h4 data-en="Fashion & abayas" data-k="t46">الأزياء والعبايات</h4><p data-en="Runway-style visuals and launch reels" data-k="t47">لقطات بأسلوب العروض وريلز الإطلاق</p></a>
       <a class="ind" data-c="food" href="#work" data-filter="food"><img src="m/img24.jpeg" alt="" loading="lazy"><span class="bar"></span><h4 data-en="Restaurants & cafés" data-k="t48">المطاعم والمقاهي</h4><p data-en="Menu posters that make people order" data-k="t49">بوسترات منيو تفتح الشهية للطلب</p></a>
       <a class="ind" data-c="tour" href="#work" data-filter="motion"><img src="v/mv06.jpg" alt="" loading="lazy"><span class="bar"></span><h4 data-en="Tourism & hospitality" data-k="t50">السياحة والضيافة</h4><p data-en="Destination films and seasonal campaigns" data-k="t51">أفلام الوجهات وحملات المواسم</p></a>
       <a class="ind" data-c="jewel" href="#work" data-filter="ai"><img src="m/img42.jpeg" alt="" loading="lazy"><span class="bar"></span><h4 data-en="Jewellery & watches" data-k="t52">المجوهرات والساعات</h4><p data-en="Luxury close-ups that sell detail" data-k="t53">لقطات فاخرة تبيع التفاصيل</p></a>
@@ -982,6 +1000,9 @@ html[dir="ltr"] .cl-head h2,html[dir="ltr"] .cl figcaption b{font-family:'Alexan
 window.__startSite=function(CONTENT){
   /* no tashkeel anywhere on the site, including texts edited in the admin */
   CONTENT=JSON.parse(JSON.stringify(CONTENT).replace(/[\u064B-\u0652\u0670]/g,''));
+  /* pieces taken off the site */
+  const GONE=['m/img06.jpeg'];
+  if(Array.isArray(CONTENT.works)) CONTENT.works=CONTENT.works.filter(w=>!GONE.includes(w.src));
 const $=s=>document.querySelector(s);
 let LANG='ar';
 try{ if(localStorage.getItem('abc-lang')==='en') LANG='en'; }catch(e){}
@@ -1072,17 +1093,8 @@ const vsrc=m=>m.src+(m.poster?'':'#t=0.6');
   btn.hidden=false; ui();
   btn.addEventListener('click',e=>{e.stopPropagation(); if(playing){stop();want=false;try{localStorage.setItem('abc-music','off')}catch(_){}} else {want=true;try{localStorage.removeItem('abc-music')}catch(_){};start();}});
   if(want){
-    start().then(ok=>{ if(ok) return; btn.classList.add('hint');
-      // browser blocked sound: show a one-tap welcome screen so the song starts the moment they enter
-      const g=document.createElement('div'); g.className='gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-label','AB Creative');
-      g.innerHTML=`<div class="gate-in"><img class="logo-img" src="m/mark.png" alt="AB Creative" width="120" height="84"><button type="button" class="gate-btn"><span class="eq"><i></i><i></i><i></i></span>${T('ادخل الموقع','Enter site')}</button><button type="button" class="gate-skip">${T('دخول بدون صوت','Enter without sound')}</button></div>`;
-      document.body.appendChild(g); document.documentElement.classList.add('gated');
-      const close=()=>{g.classList.add('out');document.documentElement.classList.remove('gated');setTimeout(()=>g.remove(),700);setTimeout(()=>dispatchEvent(new Event('abc:enter')),250);};
-      g.querySelector('.gate-btn').addEventListener('click',e=>{e.stopPropagation();start();close();});
-      g.querySelector('.gate-skip').addEventListener('click',e=>{e.stopPropagation();close();});
-      const first=e=>{ if(e.target.closest&&e.target.closest('#musicBtn')) return; ['pointerdown','keydown','touchend'].forEach(t=>removeEventListener(t,first,true)); if(want&&!playing) start(); };
-      ['pointerdown','keydown','touchend'].forEach(t=>addEventListener(t,first,true));
-    });
+    // no welcome screen: if the browser blocks autoplay the music button just pulses, the visitor decides
+    start().then(ok=>{ if(!ok) btn.classList.add('hint'); });
   }
   // pause the song while a video with sound plays, then bring it back
   document.addEventListener('play',e=>{const v=e.target; if(v.tagName==='VIDEO'&&!v.muted&&playing){pausedFor=v;stop();}},true);
@@ -1579,7 +1591,7 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
         } else if (n.nodeType === 1) { n.classList.add('hw'); }
       });
     });
-    const tl = gsap.timeline({paused:true, delay:1.1, defaults:{ease:'power3.out'}, onStart:() => document.documentElement.classList.remove('hx')});
+    const tl = gsap.timeline({paused:true, delay:.15, defaults:{ease:'power3.out'}, onStart:() => document.documentElement.classList.remove('hx')});
     tl.set('.hero h1, .hero-eyebrow, .hero .lead, .svc-pills, .hero .actions, .fact', {opacity:1})
       .from('.hero-eyebrow', {y:-12, opacity:0, duration:1.4}, 0)
       .from(h1.querySelectorAll('.hw'), {yPercent:105, opacity:0, filter:'blur(12px)', duration:1.9, ease:'expo.out', stagger:.38, clearProps:'filter'}, .7)
@@ -1591,8 +1603,7 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
     let played = false;
     const go = () => { if (played) return; played = true; tl.restart(true); };
     addEventListener('abc:enter', go, {once:true});
-    const check = () => { if (!document.querySelector('.gate')) go(); };
-    setTimeout(check, 650); setTimeout(check, 1600);
+    requestAnimationFrame(go);
   } else document.documentElement.classList.remove('hx');
 
   // hero scroll-out: depth parallax

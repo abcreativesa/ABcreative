@@ -585,14 +585,6 @@
   {
    "type": "image",
    "cat": "fashion",
-   "src": "m/img06.jpeg",
-   "w": 506,
-   "h": 900,
-   "id": "w24"
-  },
-  {
-   "type": "image",
-   "cat": "fashion",
    "src": "m/img07.jpeg",
    "w": 506,
    "h": 900,
