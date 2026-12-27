@@ -219,7 +219,7 @@ footer p{padding:0 20px 14px}
 </style>
 <section id="contact"><div class="w ct">
   <div><h2 data-t="t1">جاهز نكبّر صفحتك؟</h2><p class="lead" data-t="t2">اكتب اسمك وصفحتك ووش تحتاج، والرسالة تتجهّز لك.</p><div class="soc" id="soc"></div></div>
-  <form id="f"><label for="nm"><span data-t="f1">الاسم</span><input id="nm" name="nm" autocomplete="name" required></label>
+  <form id="f"><label for="nm"><span data-t="f1">الاسم</span><input id="nm" name="nm" autocomplete="name"></label>
     <label for="pgl"><span data-t="f2">رابط أو اسم الصفحة</span><input id="pgl" name="pgl"></label>
     <label for="srv"><span data-t="f3">الخدمة</span><select id="srv" name="srv"></select></label>
     <label for="tx"><span data-t="f4">وش تحتاج؟</span><textarea id="tx" name="tx"></textarea></label>
@@ -252,10 +252,16 @@ s1:'Services',s2:'Take one service, or hand over the whole page.',k1:'Skills',k2
 f1:'Name',f2:'Page link or name',f3:'Service',f4:'What do you need?',
 chips:['Engagement','Page management','Video creation','Editing','Page growth'],order:'Request this',all:'The whole page',copy:'Copy message',wa:'Send on WhatsApp',ready:'Your message is ready: ',open:'Open WhatsApp',copied:'Message copied. Paste it in your chat with OSO.',title:'OSO | Digital marketer',drag:'Drag the photo',alt:'Cinema camera lens engraved with OSO'};
 const AR={chips:['رفع التفاعل','إدارة الصفحات','صناعة الفيديو','المونتاج','تكبير الصفحات'],order:'اطلب الخدمة',all:'الصفحة كاملة',copy:'انسخ الرسالة',wa:'أرسل على واتساب',ready:'رسالتك جاهزة: ',open:'افتح واتساب',copied:'انتسخت الرسالة. الصقها في محادثة OSO.',title:document.title,drag:'اسحب الصورة',alt:'عدسة كاميرا سينمائية مكتوب عليها OSO'};
+$('soc').innerHTML=(CONTACT.whatsapp?`<a class="btn" href="https://wa.me/${CONTACT.whatsapp}" data-t="wa1">واتساب</a><a class="btn ghost" href="tel:+${CONTACT.whatsapp}" dir="ltr">+249 100 100 818</a>`:'')+CONTACT.links.map(l=>`<a class="btn ghost" href="${l[1]}">${l[0]}</a>`).join('');
 AR.wa1='واتساب';document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
 let lang='ar',L=AR,levels=levelsAr,work=workAr,services=servicesAr,skills=skillsAr,cur=0;
 const m1=['Instagram','TikTok','Snapchat','YouTube','Facebook','X'],m2=['CapCut','Premiere Pro','After Effects','Photoshop','Canva','Meta Ads'];
 
+// كل أزرار التواصل تفتح واتساب مباشرة برسالة جاهزة
+const tab=matchMedia('(pointer:coarse)').matches?'':'_blank',wa=t=>`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(t)}`;
+function waLinks(){if(!CONTACT.whatsapp)return;const en=lang==='en';
+  document.querySelectorAll('a.btn[href="#contact"],a[data-wa],#soc a[href*="wa.me"]').forEach(a=>{const v=a.dataset.s;a.dataset.wa=1;a.target=tab;a.rel='noopener';
+    a.href=wa(v!=null&&v!==''?(en?`Hi OSO, I'd like to ask about: ${services[+v][0]}`:`السلام عليكم OSO، حاب أطلب خدمة: ${services[+v][0]}`):(en?"Hi OSO, I'd like to grow my page":'السلام عليكم OSO، حاب أكبّر صفحتي'))})}
 function fill(){
 $('lv').innerHTML=levels.map((l,i)=>`<button type="button" id="lv${i}" aria-pressed="false"><strong>${l[0]}</strong><span>${l[1]}</span></button>`).join('');
 if(!$('ring').children.length)$('ring').innerHTML=work.map(w=>`<figure class="card"><img src="img/${w[0]}.jpg" alt=""><figcaption></figcaption></figure>`).join('');
@@ -265,10 +271,10 @@ $('sk').innerHTML=skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).joi
 const si=Math.max(0,$('srv').selectedIndex);$('srv').innerHTML=[...services.map(s=>s[0]),L.all].map(s=>`<option>${s}</option>`).join('');$('srv').selectedIndex=si;
 $('chips').innerHTML=L.chips.map(c=>`<span>${c}</span>`).join('');
 $('send').textContent=CONTACT.whatsapp?L.wa:L.copy;$('hang').title=L.drag;$('hang').querySelector('img').alt=L.alt;
+waLinks();
 }
 fill();
 for(const [id,a] of [['m1',m1],['m2',m2]]){const h=[...a,...a].map(x=>`<span>${x}</span>`).join('');$(id).innerHTML=h+h}
-$('soc').innerHTML=(CONTACT.whatsapp?`<a class="btn" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener" data-t="wa1">واتساب</a><a class="btn ghost" href="tel:+${CONTACT.whatsapp}" dir="ltr">+249 100 100 818</a>`:'')+CONTACT.links.map(l=>`<a class="btn ghost" href="${l[1]}">${l[0]}</a>`).join('');
 $('sv').addEventListener('click',e=>{const s=e.target.dataset?.s;if(s)$('srv').selectedIndex=+s});
 
 /* ===== الزجاج المكسور ===== */
@@ -405,8 +411,9 @@ else{let pt=0;(function loop(n){const dt=Math.min(.04,(n-pt)/1000);pt=n;
 
 /* ===== التواصل ===== */
 $('f').addEventListener('submit',async e=>{e.preventDefault();
-  const s=(lang==='en'?`Hi OSO, this is ${$('nm').value.trim()}\nPage: ${$('pgl').value.trim()||'I don’t have a page yet'}\nService: ${$('srv').value}\n${$('tx').value.trim()}`:`السلام عليكم OSO، معك ${$('nm').value.trim()}\nالصفحة: ${$('pgl').value.trim()||'ما عندي صفحة للحين'}\nالخدمة: ${$('srv').value}\n${$('tx').value.trim()}`).trim(),m=$('msg');
-  if(CONTACT.whatsapp){m.textContent=L.ready;const a=document.createElement('a');a.href=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(s)}`;a.target='_blank';a.rel='noopener';a.textContent=L.open;m.append(a);a.click();return}
+  const n=$('nm').value.trim(),g=$('pgl').value.trim(),t=$('tx').value.trim(),en=lang==='en';
+  const s=[(en?'Hi OSO':'السلام عليكم OSO')+(n?(en?`, this is ${n}`:`، معك ${n}`):''),g&&(en?'Page: ':'الصفحة: ')+g,(en?'Service: ':'الخدمة: ')+$('srv').value,t].filter(Boolean).join('\n'),m=$('msg');
+  if(CONTACT.whatsapp){m.textContent=L.ready;const a=document.createElement('a');a.href=wa(s);a.target=tab;a.rel='noopener';a.textContent=L.open;m.append(a);a.click();return}
   try{await navigator.clipboard.writeText(s);m.textContent=L.copied}catch{m.textContent=s;m.style.whiteSpace='pre-line'}
 });
 }
