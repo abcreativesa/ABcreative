@@ -656,6 +656,21 @@ html[dir="ltr"] .sec-head h2,html[dir="ltr"] .lab-copy h2,html[dir="ltr"] .conta
 .svc-pills span{border-color:color-mix(in srgb,var(--text) 18%,transparent);background:color-mix(in srgb,var(--text) 5%,transparent)}
 </style>
 
+<style id="orbit">
+/* opening orbit video: square frame, kept whole so the laptop never gets cropped */
+.hero.orbit{background:var(--bg)}
+.hero.orbit .hero-bg{z-index:1}.hero.orbit .hero-grid{z-index:2}
+.hero.orbit .hero-bg video,.hero.orbit .hero-bg img{top:0;bottom:auto;width:auto;height:100%;aspect-ratio:1;max-width:62%;object-fit:cover;object-position:50% 50%;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 16%);mask-image:linear-gradient(to left,transparent 0,#000 16%)}
+html[dir="ltr"] .hero.orbit .hero-bg video,html[dir="ltr"] .hero.orbit .hero-bg img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 16%);mask-image:linear-gradient(to right,transparent 0,#000 16%)}
+.hero.orbit .hero-bg::after,html[dir="ltr"] .hero.orbit .hero-bg::after{background:linear-gradient(to top,var(--bg),transparent 16%)}
+.hero.orbit.no-reels .hero-grid>div:first-child{max-width:480px}
+@media(max-width:900px){
+  .hero.orbit .hero-bg video,.hero.orbit .hero-bg img,html[dir="ltr"] .hero.orbit .hero-bg video,html[dir="ltr"] .hero.orbit .hero-bg img{width:100%;height:auto;max-width:none;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 14%);mask-image:linear-gradient(to top,transparent 0,#000 14%)}
+  .hero.orbit .hero-bg::after,html[dir="ltr"] .hero.orbit .hero-bg::after{background:none}
+  .hero.orbit.has-bg .hero-grid{padding-top:min(calc(100vw + 10px),78vh)}
+  .hero.orbit.no-reels .hero-grid>div:first-child{max-width:600px}
+}
+</style>
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="AB Creative">
@@ -1105,7 +1120,11 @@ const vsrc=m=>m.src+(m.poster?'':'#t=0.6');
 })();
 /* ---------- hero background photo ---------- */
 (function(){
-  const hb=CONTENT.heroBg||{src:'m/hero-bg.jpg',showReels:false}, wrap=$('#heroWrap'), img=$('#heroBg img');
+  /* the orbit video replaces the previous opening video; picking another one in the admin still wins */
+  const ORBIT={src:'https://d2ol7oe51mr4n9.cloudfront.net/user_3Btl8gI3qJntXsfcXXPidOXLJdZ/78ce4665-8147-4fb3-9dfd-306c1b11d7e4.mp4',poster:'https://d2ol7oe51mr4n9.cloudfront.net/user_3Btl8gI3qJntXsfcXXPidOXLJdZ/6dc7f137-3e2b-4156-ad69-c39124d031bb.jpg',type:'video',showReels:false};
+  let hb=CONTENT.heroBg; if(!hb||hb.src==='/media/87d7d80866e44271941d'||hb.src==='m/hero-bg.jpg') hb=ORBIT;
+  const wrap=$('#heroWrap'), img=$('#heroBg img');
+  wrap.classList.toggle('orbit',hb===ORBIT);
   window.__heroGate=Promise.resolve();
   if(!hb.src) return;
   let el=img;
@@ -1117,6 +1136,8 @@ const vsrc=m=>m.src+(m.poster?'':'#t=0.6');
     v.preload='auto'; if(hb.poster) v.poster=hb.poster; v.className='hb-vid';
     const motionOk=!matchMedia('(prefers-reduced-motion: reduce)').matches;
     v.src=hb.src; $('#heroBg').appendChild(v); el=v;
+    /* if the orbit video can't load, go back to the previous opening video */
+    if(hb===ORBIT) v.addEventListener('error',()=>{ const o=CONTENT.heroBg; if(!o||!o.src||o.type!=='video') return; wrap.classList.remove('orbit'); if(o.poster){ img.src=o.poster; v.poster=o.poster; } v.src=o.src; v.play().catch(()=>{}); },{once:true});
     window.__heroGate=new Promise(res=>{ v.addEventListener('playing',res,{once:true}); v.addEventListener('error',res,{once:true}); setTimeout(res,4000); });
     v.addEventListener('playing',()=>v.classList.add('on'),{once:true});
     if(motionOk){ v.autoplay=true; const go=()=>v.play().catch(()=>{}); go(); v.addEventListener('canplay',go,{once:true});
