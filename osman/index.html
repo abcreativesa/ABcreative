@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OSO | مسوّق إلكتروني</title>
+<meta name="description" content="OSO، مسوّق إلكتروني: إدارة صفحات، تفاعل، فيديو ومونتاج.">
+<link rel="canonical" href="https://osman.ab-creativesa.com/">
+<meta property="og:title" content="OSO | مسوّق إلكتروني">
+<meta property="og:description" content="إدارة صفحات، تفاعل، فيديو ومونتاج.">
+<meta property="og:image" content="https://osman.ab-creativesa.com/img/hero.jpg">
+<meta name="theme-color" content="#08080d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f0101c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Sora:wght@700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a080b;--ink:#f4f1f2;--dim:#b9afb3;--red:#f0101c;--ice:#bfe0f5;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.75 Almarai,Tahoma,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden;height:100vh;height:100dvh}
+h1,h2,h3{font-family:Almarai,Tahoma,sans-serif;line-height:1.3;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+p{margin:0}img{max-width:100%;display:block}
+a{color:inherit}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+section{position:relative;z-index:1;padding-block:clamp(64px,9vw,120px)}
+.lead{color:var(--dim);max-width:56ch;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;border:1px solid transparent;background:var(--red);color:#fff;font:700 16px Almarai,Tahoma,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:#0a080b}
+.btn.ghost{background:#0a080bb0;border-color:#ffffff59}.btn.ghost:hover{background:#fff}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ الدخلة ============ -->
+<style>
+#intro{position:fixed;inset:0;z-index:50;background:#08080d;overflow:hidden;direction:ltr}
+#intro svg{position:absolute;inset:0;width:100%;height:100%}
+#intro .top{position:absolute;inset:22px 24px auto;display:flex;justify-content:space-between;font:700 17px Sora,sans-serif;color:var(--ice)}
+#intro .say{position:absolute;right:24px;top:64px;max-width:min(330px,80vw);direction:rtl;font:700 clamp(16px,2vw,20px)/1.7 Almarai,Tahoma,sans-serif;color:var(--ice);opacity:0;transition:opacity .35s}
+#intro .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--ice);transform:scaleX(0);transform-origin:0 50%}
+@media(max-aspect-ratio:9/10){#intro .say{top:calc(50% + 21vw + 26px);right:0;left:0;margin:auto;text-align:center;max-width:300px}}
+#skip{position:absolute;left:18px;bottom:20px;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid #ffffff40;background:#08080dcc;color:#fff;font:700 15px Almarai,Tahoma,sans-serif;cursor:pointer}
+</style>
+<div id="intro" role="img" aria-label="OSO">
+  <svg id="stage" aria-hidden="true"></svg>
+  <div class="top" id="itop"><span>OSO</span><span id="count">0</span></div>
+  <p class="say" id="say">مسوّق إلكتروني</p>
+  <div class="bar" id="bar"></div>
+  <button id="skip" type="button">تخطّي</button>
+</div>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<!-- ============ القائمة ============ -->
+<style>
+header{position:sticky;top:12px;z-index:20;width:min(1180px,100% - 24px);margin:12px auto 0;display:flex;align-items:center;gap:8px;padding:7px 20px 7px 8px;border-radius:99px;background:#0d0a0ef0;border:1px solid var(--line)}
+header b{font:700 21px Sora,sans-serif;margin-inline-end:auto}
+header a{text-decoration:none}
+header nav{display:flex}
+header nav a{padding:10px 14px;font-size:15px;color:var(--dim)}header nav a:hover{color:#fff}
+header .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media(max-width:760px){header nav{display:none}}
+</style>
+<header>
+  <b dir="ltr">OSO</b>
+  <nav aria-label="أقسام الموقع"><a href="#growth">النمو</a><a href="#work">الأعمال</a><a href="#about">عن OSO</a><a href="#services">الخدمات</a><a href="#skills">المهارات</a></nav>
+  <a class="btn" href="#contact">كلّمني</a>
+</header>
+
+<!-- ============ الواجهة ============ -->
+<style>
+.hero{padding:12px 0 0}
+.glass{position:relative;width:min(1400px,100% - 24px);margin-inline:auto;height:min(780px,100svh - 100px);min-height:540px;overflow:hidden;border-radius:26px;background:#0a080b;direction:ltr}
+.shard{position:absolute;inset:0;transition:filter .25s}
+.shard i{position:absolute;inset:-3%;background:url(img/hero.jpg) 22% 50%/cover;will-change:transform}
+.shard::after{content:"";position:absolute;inset:0;background:#fff;opacity:0;transition:opacity .35s}
+.shard.on::after{opacity:.16}
+.glass .veil{position:absolute;inset:0;background:linear-gradient(270deg,#0a080bf5 8%,#0a080bb8 34%,#0a080b00 62%);pointer-events:none}
+.glass .txt{position:absolute;direction:rtl;right:clamp(22px,5vw,76px);top:50%;transform:translateY(-50%);width:min(470px,86%)}
+.glass h1{font:700 clamp(76px,11.5vw,160px)/1 Sora,sans-serif;letter-spacing:-.03em;direction:ltr;text-align:right}
+.glass h1+p{font:700 clamp(21px,2.6vw,30px)/1.5 Almarai,Tahoma,sans-serif;margin-top:16px}
+.glass .txt p+p{margin-top:8px;color:#e5dcdf}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media(max-width:760px){.glass{height:min(720px,100svh - 92px)}.glass .veil{background:linear-gradient(0deg,#0a080bfa 22%,#0a080bcc 44%,#0a080b00 66%)}.glass .txt{top:auto;bottom:26px;transform:none}.glass h1{font-size:76px}.shard i{background-position:6% 0;background-size:auto 62%;background-repeat:no-repeat;background-color:#8c0710}}
+</style>
+<section class="hero" id="top">
+  <div class="glass" id="glass">
+    <div class="veil"></div>
+    <div class="txt"><h1>OSO</h1><p>مسوّق إلكتروني</p>
+      <div class="cta"><a class="btn" href="#work">شوف الأعمال</a><a class="btn ghost" href="#contact">كبّر صفحتي</a></div></div>
+  </div>
+</section>
+
+<!-- ============ النمو ============ -->
+<style>
+.grow{display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(32px,6vw,90px);align-items:center}
+.lv{display:grid;gap:10px;margin-top:28px}
+.lv button{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;text-align:start;padding:15px 18px;border-radius:16px;border:1px solid var(--line);background:#120e13;color:var(--dim);font:400 16px/1.6 Almarai,Tahoma,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.lv strong{color:#fff;font:700 18px Almarai,Tahoma,sans-serif;grid-column:1/-1}
+.lv span{grid-column:1/-1}
+.lv button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.pg{background:#f7f8fa;color:#14161c;border-radius:30px;padding:24px;box-shadow:0 30px 90px #f0101c40}
+.pg .h{display:flex;align-items:center;gap:16px}
+.pg .av{width:78px;height:78px;border-radius:50%;background:url(img/hero.jpg) 6% 50%/auto 128%;flex:none;box-shadow:0 0 0 3px #f7f8fa,0 0 0 6px var(--red)}
+.pg .h b{font:700 19px Almarai,Tahoma,sans-serif;display:block}
+.pg .h small{font-size:14px;color:#5b606d}
+.pg .n{font:700 clamp(46px,8vw,72px)/1.15 Sora,sans-serif;letter-spacing:-.03em;margin-top:20px;font-variant-numeric:tabular-nums;direction:ltr;text-align:right}
+.pg .n+p{color:#5b606d;font-size:15px}
+.cols{display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:18px;direction:ltr}
+.cols i{flex:1;background:var(--red);border-radius:5px 5px 0 0;height:100%;transform-origin:50% 100%;transform:scaleY(.06);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.pg .f{font-size:13px;color:#5b606d;margin-top:14px}
+@media(max-width:820px){.grow{display:flex;flex-direction:column;align-items:stretch;gap:0}.grow>div:first-child{display:contents}.grow .lv{order:3}.pg{margin-top:26px}}
+</style>
+<section id="growth"><div class="w grow">
+  <div><h2>الصفحة تكبر بالترتيب، مو بالحظ</h2><p class="lead">اضغط على كل مرحلة وشوف وش يتغيّر في الصفحة.</p>
+    <div class="lv" id="lv"></div></div>
+  <div class="pg"><div class="h"><div class="av"></div><div><b>صفحتك</b><small id="pgs"></small></div></div>
+    <div class="n" id="num">0</div><p>متابع</p><div class="cols" id="cols" aria-hidden="true"></div><p class="f">أرقام توضيحية للفكرة، مو نتائج عميل.</p></div>
+</div></section>
+
+<!-- ============ الأعمال ============ -->
+<style>
+#work{overflow:clip}
+#work .hd{text-align:center}#work .lead{margin-inline:auto}
+.ring{position:relative;margin-top:44px;perspective:1300px}
+.card{position:absolute;top:0;left:0;margin:0;border-radius:20px;overflow:hidden;background:#120e13;border:1px solid var(--line);backface-visibility:visible}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card figcaption{position:absolute;inset:auto 0 0;padding:44px 16px 12px;background:linear-gradient(0deg,#0a080bf2 30%,#0a080b00);font:700 clamp(15px,1.9vw,20px)/1.4 Almarai,Tahoma,sans-serif}
+.card small{display:block;font:400 14px/1.5 Almarai,Tahoma,sans-serif;color:var(--dim)}
+.note{text-align:center;color:var(--dim);font-size:14px;margin-top:22px}
+@media(max-width:520px){.card small{display:none}.card figcaption{padding:30px 12px 8px}}
+</style>
+<section id="work"><div class="w"><div class="hd"><h2>الأعمال</h2><p class="lead">ست حاجات تمر على كل صفحة أمسكها.</p></div>
+  <div class="ring" id="ring"></div><p class="note">صور تعبيرية لأنواع الشغل. تتبدّل بأعمال OSO الفعلية.</p></div></section>
+
+<!-- ============ عن OSO ============ -->
+<style>
+.abt{display:grid;grid-template-columns:1fr minmax(0,400px);gap:clamp(30px,6vw,90px);align-items:center}
+.abt p{color:#dcd3d6;margin-top:16px;max-width:58ch}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.chips span{padding:7px 16px;border-radius:99px;background:#241317;color:#ffd9db;font-size:15px}
+.hang{position:relative;height:510px;touch-action:pan-y;user-select:none;cursor:grab}
+.sw{position:absolute;inset:0;transform-origin:50% 8px}
+.sw svg{position:absolute;left:50%;top:0;width:240px;margin-left:-120px}
+.sw .fr{position:absolute;top:104px;left:50%;width:270px;margin-left:-135px;padding:12px 12px 0;background:#f5f1ee;border-radius:8px;box-shadow:0 26px 60px #000}
+.sw .fr img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:3px;pointer-events:none}
+.sw .fr b{display:block;text-align:center;color:#14100f;font:700 22px/2.3 Sora,sans-serif}
+@media(max-width:820px){.abt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="about"><div class="w abt">
+  <div><h2>مين هو OSO؟</h2>
+    <p>مسوّق يمسك صفحتك من الألف للياء. يخطّط المحتوى، يصوّر الفكرة فيديو، يمنتجها، ينشرها، ويقعد مع جمهورك في التعليقات والرسائل.</p>
+    <p>الهدف واحد: صفحة تكبر، وناس تتفاعل معها عن رغبة.</p>
+    <div class="chips"><span>رفع التفاعل</span><span>إدارة الصفحات</span><span>صناعة الفيديو</span><span>المونتاج</span><span>تكبير الصفحات</span></div></div>
+  <div class="hang" id="hang" title="اسحب الصورة"><div class="sw" id="sw"><svg viewBox="0 0 240 120" aria-hidden="true"><path d="M120 8L12 112M120 8L228 112" stroke="#d8cfd2" stroke-width="2"/><circle cx="120" cy="8" r="7" fill="#f0101c"/></svg>
+    <div class="fr"><img src="img/me.jpg" alt="عدسة كاميرا سينمائية مكتوب عليها OSO" draggable="false"><b>OSO</b></div></div></div>
+</div></section>
+
+<!-- ============ الخدمات ============ -->
+<style>
+#services{background:var(--red)}
+#services .lead{color:#fff}
+.sv{margin-top:34px;border-top:1px solid #ffffff70}
+.sv details{border-bottom:1px solid #ffffff70}
+.sv summary{display:flex;align-items:center;gap:16px;padding:20px 0;cursor:pointer;list-style:none;font:700 clamp(21px,3.4vw,34px)/1.3 Almarai,Tahoma,sans-serif}
+.sv summary::-webkit-details-marker{display:none}
+.sv summary svg{width:26px;flex:none;margin-inline-start:auto;transition:transform .25s}
+.sv details[open] summary svg{transform:rotate(45deg)}
+.sv .in{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:end;padding-bottom:24px}
+.sv .in p{max-width:60ch}
+.sv .btn{background:#0a080b}.sv .btn:hover{background:#fff}
+#services :focus-visible{outline-color:#fff}
+</style>
+<section id="services"><div class="w"><h2>الخدمات</h2><p class="lead">خذ خدمة وحدة، أو سلّم الصفحة كاملة.</p><div class="sv" id="sv"></div></div></section>
+
+<!-- ============ المهارات والأدوات ============ -->
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.sk div{background:#151015;border-radius:18px;padding:20px}
+.sk h3{font-size:18px;font-weight:700}.sk p{color:var(--dim);font-size:15px;line-height:1.65;margin-top:6px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.sk div{padding:16px 14px}.sk h3{font-size:16px}}
+.mq{overflow:hidden;direction:ltr;margin-top:12px}
+.mq div{display:flex;width:max-content;animation:mq 34s linear infinite}
+.mq+.mq div{animation-direction:reverse}
+.mq span{margin-right:12px;padding:12px 24px;border-radius:99px;font:700 17px Sora,sans-serif;background:var(--ice);color:#0b1a26;white-space:nowrap}
+.mq+.mq span{background:#241317;color:#ffd9db}
+@keyframes mq{to{transform:translateX(-50%)}}
+#skills{overflow:clip}#skills h2+.mq{margin-top:26px}
+</style>
+<section id="skills"><div class="w"><h2>المهارات</h2><div class="sk" id="sk"></div>
+  <h2 style="margin-top:72px;margin-bottom:26px">المنصات والأدوات</h2></div>
+  <div class="mq"><div id="m1"></div></div><div class="mq"><div id="m2"></div></div></section>
+
+<!-- ============ التواصل ============ -->
+<style>
+.ct{display:grid;grid-template-columns:1fr minmax(0,540px);gap:clamp(30px,6vw,90px)}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 16px;border-radius:14px;border:1px solid #ffffff38;background:#151015;color:#fff;font:400 16px/1.6 Almarai,Tahoma,sans-serif}
+textarea{min-height:120px;resize:vertical}
+#msg{min-height:28px;color:var(--ice)}
+.soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+footer{position:relative;z-index:1;overflow:hidden;text-align:center;color:var(--dim);font-size:14px}
+footer b{display:block;font:700 36vw/.76 Sora,sans-serif;letter-spacing:-.03em;color:var(--red);direction:ltr}
+footer p{padding:0 20px 14px}
+@media(max-width:820px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact"><div class="w ct">
+  <div><h2>جاهز نكبّر صفحتك؟</h2><p class="lead">اكتب اسمك وصفحتك ووش تحتاج، والرسالة تتجهّز لك.</p><div class="soc" id="soc"></div></div>
+  <form id="f"><label for="nm">الاسم<input id="nm" name="nm" autocomplete="name" required></label>
+    <label for="pgl">رابط أو اسم الصفحة<input id="pgl" name="pgl"></label>
+    <label for="srv">الخدمة<select id="srv" name="srv"></select></label>
+    <label for="tx">وش تحتاج؟<textarea id="tx" name="tx"></textarea></label>
+    <button class="btn" type="submit" id="send"></button><div id="msg" role="status"></div></form>
+</div></section>
+<footer><p>OSO، تسويق وإدارة صفحات ومونتاج</p><b aria-hidden="true">OSO</b></footer>
+
+<script>
+{
+/* ===== عدّل هنا: بيانات التواصل ===== */
+const CONTACT={whatsapp:'',links:[]}; // مثال: whatsapp:'9665xxxxxxxx', links:[['إنستقرام','https://instagram.com/...']]
+
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2,out=t=>1-((1-t)**3);
+
+/* ===== المحتوى ===== */
+const levels=[['نرتّب الصفحة','هوية واضحة، نبذة تشرح، وخطة محتوى.',420,'البداية'],['نشغّل الفيديو','ريلز بمونتاج يمسك المشاهد من أول ثانية.',6800,'بعد الفيديو'],['نرفع التفاعل','ردود، أسئلة ومسابقات تخلي الناس ترجع.',31500,'بعد التفاعل'],['نكبّر الصفحة','نكرّر اللي نجح ونوصله لجمهور أوسع.',128000,'بعد التوسّع']];
+const work=[['c1','ريلز وفيديو قصير','فكرة، تصوير، نشر'],['c2','تكبير صفحة','خطة نمو شهرية'],['c3','تفاعل وردود','تعليقات ورسائل'],['c4','مونتاج','قص، إيقاع، نصوص'],['c5','إنتاج فيديو','من السيناريو للتصدير'],['c6','حملة إعلانية','رسالة وجمهور']];
+const services=[['تكبير الصفحات','خطة نمو تبدأ من وضع الصفحة الحالي: وش ينجح، وش يوقف، ووش ننشر كل أسبوع. نراجع الأرقام ونعدّل عليها.'],['إدارة الصفحات','جدول نشر، كتابة المنشورات، تصاميم وستوري، ومتابعة يومية عشان الصفحة ما توقف.'],['رفع التفاعل','رد على التعليقات والرسائل، وأفكار تخلي الجمهور يشارك: أسئلة، تصويت ومسابقات.'],['صناعة الفيديو','أفكار وسيناريوهات قصيرة تناسب كل منصة، من أول لقطة لين الفيديو الجاهز.'],['المونتاج','قص، موسيقى، نصوص على الشاشة، ومؤثرات بإيقاع يخلي المشاهد يكمّل للآخر.']];
+const skills=[['خطة المحتوى','مواضيع الشهر ومواعيدها'],['كتابة المنشور','بداية تشد ونهاية تحرّك'],['إدارة المجتمع','تعليقات، رسائل وردود'],['ريلز وشورتس','فكرة قصيرة وواضحة'],['المونتاج','قص، صوت ونصوص'],['الإعلان المموّل','جمهور، ميزانية ورسالة'],['قراءة الأرقام','وش نكرّر ووش نوقف'],['هوية الصفحة','شكل ونبرة ثابتة']];
+const m1=['Instagram','TikTok','Snapchat','YouTube','Facebook','X'],m2=['CapCut','Premiere Pro','After Effects','Photoshop','Canva','Meta Ads'];
+
+$('lv').innerHTML=levels.map((l,i)=>`<button type="button" id="lv${i}" aria-pressed="false"><strong>${l[0]}</strong><span>${l[1]}</span></button>`).join('');
+$('ring').innerHTML=work.map(w=>`<figure class="card"><img src="img/${w[0]}.jpg" alt=""><figcaption>${w[1]}<small>${w[2]}</small></figcaption></figure>`).join('');
+$('sv').innerHTML=services.map((s,i)=>`<details name="sv"${i?'':' open'}><summary>${s[0]}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></summary><div class="in"><p>${s[1]}</p><a class="btn" href="#contact" data-s="${s[0]}">اطلب الخدمة</a></div></details>`).join('');
+$('sk').innerHTML=skills.map(s=>`<div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+for(const [id,a] of [['m1',m1],['m2',m2]]){const h=[...a,...a].map(x=>`<span>${x}</span>`).join('');$(id).innerHTML=h+h}
+$('srv').innerHTML=[...services.map(s=>s[0]),'الصفحة كاملة'].map(s=>`<option>${s}</option>`).join('');
+$('soc').innerHTML=CONTACT.links.map(l=>`<a class="btn ghost" href="${l[1]}">${l[0]}</a>`).join('');
+$('sv').addEventListener('click',e=>{const s=e.target.dataset?.s;if(s)$('srv').value=s});
+
+/* ===== الزجاج المكسور ===== */
+const wide=[[[0,0],[33,0],[24,46],[0,60]],[[34.2,0],[64,0],[47,40],[25.2,45]],[[65.4,0],[100,0],[100,36],[57,55],[48.2,41]],[[0,62],[24.2,48],[38,100],[0,100]],[[25.6,47.2],[47,42.4],[56,56.4],[49,100],[39.4,100]],[[57.4,57],[100,38.4],[100,100],[50.4,100]]];
+const tall=[[[0,0],[44,0],[30,30],[0,38]],[[46,0],[100,0],[100,20],[66,34],[32.4,29.4]],[[0,39.4],[30,31.6],[40,62],[0,72]],[[32,31.4],[65,35.4],[74,60],[42.4,61.6]],[[67.6,35],[100,21.6],[100,70],[76.4,60]],[[0,73.6],[40.6,63.4],[74.6,61.6],[100,71.6],[100,100],[0,100]]];
+const glass=$('glass'),sh=wide.map((_,i)=>{const d=document.createElement('div');d.className='shard';d.innerHTML='<i></i>';glass.insertBefore(d,glass.children[i]);return d});
+let crack=calm?1:0,mx=0,my=0,tx=0,ty=0;
+const C=[50,46];
+function shards(){
+  const P=glass.clientWidth<700?tall:wide;
+  P.forEach((p,i)=>{
+    const c=p.reduce((a,q)=>[a[0]+q[0]/p.length,a[1]+q[1]/p.length],[0,0]);
+    // قبل الكسر القطع متلاصقة، وبعده تنفصل
+    const k=(1-crack)*1.05;
+    sh[i].style.clipPath='polygon('+p.map(q=>`${(q[0]+(q[0]-c[0])*k*.09).toFixed(2)}% ${(q[1]+(q[1]-c[1])*k*.09).toFixed(2)}%`).join()+')';
+    const d=(i%3+1)*4*crack;
+    sh[i].firstChild.style.transform=`translate(${(-mx*d).toFixed(1)}px,${(-my*d).toFixed(1)}px) scale(${1+crack*(i%2?.035:.012)})`;
+    sh[i]._c=c;
+  });
+}
+glass.addEventListener('pointermove',e=>{const r=glass.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tx=x*2-1;ty=y*2-1;
+  let b=0,m=1e9;sh.forEach((s,i)=>{const d=(s._c[0]-x*100)**2+(s._c[1]-y*100)**2;if(d<m){m=d;b=i}});sh.forEach((s,i)=>s.classList.toggle('on',i===b))});
+glass.addEventListener('pointerleave',()=>{tx=ty=0;sh.forEach(s=>s.classList.remove('on'))});
+shards();
+function breakGlass(){if(calm){crack=1;shards();return}const t0=performance.now();(function f(n){const t=cl((n-t0)/650);crack=out(t);shards();if(t<1)requestAnimationFrame(f)})(t0)}
+
+/* ===== الدخلة: حروف OSO ===== */
+const st=$('stage'),pics=['i1','i2','i3','i4'],LOAD=2700,HOLD=1000,ZOOM=1250;
+let G={};
+function build(){
+  const W=innerWidth,H=innerHeight,por=W<H*.9,m=Math.max(16,W*.03),k=Math.min((W-2*m)/2239,H*.62/771);
+  const h=771*k,y=por?(H-h)/2:H-h-Math.max(56,H*.1),x0=(W-2239*k)/2;
+  // مخارج حروف خط Sora الأصلية
+  const Oo='M432 -19Q333 -19 260 16Q186 50 138 106Q90 163 66 229Q43 295 43 356V378Q43 446 68 512Q92 579 141 633Q190 687 263 720Q336 752 432 752Q528 752 601 720Q674 687 723 633Q772 579 797 512Q822 446 822 378V356Q822 295 798 229Q774 163 726 106Q678 50 604 16Q531 -19 432 -19Z',Oi='M432 134Q484 134 526 152Q567 170 596 202Q626 234 641 276Q656 318 656 366Q656 417 640 460Q625 502 596 534Q566 565 525 582Q484 599 432 599Q380 599 339 582Q298 565 268 534Q239 502 224 460Q209 417 209 366Q209 318 224 276Q239 234 268 202Q298 170 339 152Q380 134 432 134Z';
+  const Ss='M336 -19Q237 -19 169 12Q101 44 66 98Q31 153 31 224H190Q190 196 206 172Q221 148 253 134Q285 119 336 119Q382 119 413 131Q444 143 460 164Q476 186 476 214Q476 249 446 270Q416 290 349 296L294 301Q185 310 120 369Q55 428 55 525Q55 595 88 646Q122 697 182 724Q242 752 324 752Q410 752 472 722Q533 693 566 640Q599 586 599 514H439Q439 541 426 564Q413 586 388 600Q362 614 324 614Q288 614 264 602Q239 590 227 570Q215 549 215 525Q215 494 237 471Q259 448 309 444L365 439Q445 432 506 404Q567 377 602 330Q636 282 636 214Q636 144 600 92Q563 39 496 10Q429 -19 336 -19Z';
+  const at=u=>`transform="translate(${x0+u*k} ${y+752*k}) scale(${k} ${-k})"`;
+  const L=a=>`<g ${a}><path ${at(-43)} d="${Oo+Oi}"/><path ${at(786)} d="${Ss}"/><path ${at(1417)} d="${Oo+Oi}"/></g>`;
+  const cx=x0+389.5*k,cy=y+385.5*k,rx=223.5*k,ry=232.5*k;
+  const iw=Math.max(rx*2,ry*2*.8)*1.04,ih=iw/.8,hh=ry*2*1.04,hw=hh*1.6;
+  const bh=Math.max(H,W/1.6)*1.02,bw=bh*1.6;
+  G={W,H,cx,cy,rx,ry,A:[cx-hw*.28,cy-hh/2,hw],B:[(W-bw)*(W<760?Math.max(0,(W/2-.28*bw)/(W-bw)):.22),(H-bh)/2,bw]};
+  st.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  st.innerHTML=`<defs><clipPath id="wipe"><rect id="wr" x="0" y="0" width="0" height="${H}"/></clipPath><clipPath id="hole"><path ${at(-43)} d="${Oi}"/></clipPath></defs>
+  <g id="cam">${L('fill="none" stroke="#4a4e60" stroke-width="1.2"').replaceAll('<path','<path vector-effect="non-scaling-stroke"')}
+  <g clip-path="url(#hole)" id="pics" opacity="0">${pics.map(n=>`<image href="img/${n}.jpg" x="${cx-iw/2}" y="${cy-ih/2}" width="${iw}" height="${ih}" preserveAspectRatio="xMidYMid slice" opacity="0"/>`).join('')}<image href="img/hero.jpg" x="${cx-hw*.28}" y="${cy-hh/2}" width="${hw}" height="${hh}" opacity="0"/></g>
+  <g clip-path="url(#wipe)">${L('fill="#bfe0f5"')}</g></g>`;
+}
+let t0=0,done=false,raf=0;
+function finish(){if(done)return;done=true;cancelAnimationFrame(raf);document.body.classList.remove('lock');const el=$('intro');
+  if(el.animate&&!calm)el.animate([{opacity:1},{opacity:0}],{duration:320}).onfinish=()=>el.remove();else el.remove();
+  document.querySelectorAll('header,.txt,.veil').forEach(e=>!calm&&e.animate([{opacity:0},{opacity:1}],{duration:700,delay:200,fill:'backwards'}));breakGlass()}
+function draw(ms){
+  const p=cl(ms/LOAD),q=ease(p),im=$('pics').children,last=im.length-1;
+  $('wr').setAttribute('width',G.W*cl((q-.12)/.88));$('bar').style.transform=`scaleX(${q})`;$('count').textContent=Math.round(q*100);
+  const on=ms>250,k=p>=.93?last:Math.floor(ms/240)%last;$('pics').setAttribute('opacity',on?1:0);
+  for(let i=0;i<=last;i++)im[i].setAttribute('opacity',i===k?1:0);
+  $('say').style.opacity=ms>LOAD-300&&ms<LOAD+HOLD-300?1:0;
+  const z=cl((ms-LOAD-HOLD)/ZOOM);
+  if(z>0){const e=ease(z),s0=Math.max(G.W/G.rx,G.H/G.ry)*.78,s=Math.exp(Math.log(s0)*e);
+    const X=G.cx+(G.W/2-G.cx)*e,Y=G.cy+(G.H/2-G.cy)*e;
+    $('cam').setAttribute('transform',`translate(${X} ${Y}) scale(${s}) translate(${-G.cx} ${-G.cy})`);
+    // نفس اللقطة تكبر بهدوء لين تملأ الشاشة وتطابق الواجهة
+    const l=Math.max(0,X-G.rx*s),r=Math.min(G.W,X+G.rx*s),u=Math.max(0,Y-G.ry*s),d=Math.min(G.H,Y+G.ry*s);
+    const v=Math.max(G.A[2]*((G.B[2]/G.A[2])**e),(d-u)*1.632,(r-l)*1.02),vh=v/1.6,mid=G.cx+(G.B[0]+.28*G.B[2]-G.cx)*e;
+    const ax=cl(mid-.28*v,r-v,l),ay=cl((u+d-vh)/2,d-vh,u),im5=im[last];
+    im5.setAttribute('x',(ax-X)/s+G.cx);im5.setAttribute('y',(ay-Y)/s+G.cy);im5.setAttribute('width',v/s);im5.setAttribute('height',v/1.6/s);
+    $('itop').style.opacity=$('bar').style.opacity=$('skip').style.opacity=1-cl(z*4)}
+  return z>=1;
+}
+if(calm)$('intro').remove(),shards();
+else{
+  document.body.classList.add('lock');build();
+  addEventListener('resize',()=>{if(!done)build()});$('skip').onclick=finish;
+  const tick=n=>{if(done)return;t0=t0||n;if(draw(n-t0))finish();else raf=requestAnimationFrame(tick)};
+  const load=[...pics,'hero'].map(n=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=`img/${n}.jpg`}));
+  Promise.race([Promise.all(load),new Promise(r=>setTimeout(r,3500))]).then(()=>{raf=requestAnimationFrame(tick)});
+  setTimeout(finish,11000);
+  window.__intro=ms=>{cancelAnimationFrame(raf);draw(ms)};
+}
+
+/* ===== النمو ===== */
+const N=14;$('cols').innerHTML='<i></i>'.repeat(N);let shown=0,nr=0;
+function level(i){levels.forEach((_,j)=>$('lv'+j).setAttribute('aria-pressed',j===i));$('pgs').textContent=levels[i][3];
+  [...$('cols').children].forEach((c,j)=>c.style.transform=`scaleY(${Math.max(.05,((j+1)/N)**(3.4-i*.75)*(i+1)/4)})`);
+  const a=shown,b=levels[i][2],s=performance.now();cancelAnimationFrame(nr);
+  if(calm){shown=b;$('num').textContent=b.toLocaleString('en');return}
+  (function f(n){const t=cl((n-s)/900);shown=Math.round(a+(b-a)*out(t));$('num').textContent=shown.toLocaleString('en');if(t<1)nr=requestAnimationFrame(f)})(s)}
+levels.forEach((_,i)=>$('lv'+i).onclick=()=>level(i));level(0);
+let auto=0;const gio=new IntersectionObserver(e=>{if(e[0].isIntersecting){gio.disconnect();let i=1;auto=setInterval(()=>{level(i);if(++i>3)clearInterval(auto)},1300)}},{threshold:.5});
+gio.observe($('num'));$('lv').addEventListener('pointerdown',()=>clearInterval(auto));
+
+/* ===== حلقة الأعمال: تدور ثم تترتّب ===== */
+const ring=$('ring'),cards=[...ring.children];let rt=calm?1:0;
+function lay(){
+  const W=ring.clientWidth,n=W>720?3:2,g=W>720?18:10,cw=(W-g*(n-1))/n,ch=cw*.75,rows=Math.ceil(6/n),H=rows*ch+(rows-1)*g;ring.style.height=H+'px';
+  const t=ease(rt),R=Math.min(W*.52,520),spin=(1-rt)*(1-rt)*7+.3;
+  cards.forEach((c,i)=>{c.style.width=cw+'px';
+    const gx=(n-1-i%n)*(cw+g),gy=Math.floor(i/n)*(ch+g),a=i*Math.PI/3+spin;
+    const x=W/2-cw/2+Math.sin(a)*R,y=H/2-ch/2,z=Math.cos(a)*R-R*.7;
+    c.style.transform=rt>=1?`translate(${gx}px,${gy}px)`:`translate3d(${x+(gx-x)*t}px,${y+(gy-y)*t}px,${z*(1-t)}px) rotateY(${a*(1-t)}rad)`;
+    c.style.zIndex=rt>=1?0:Math.round(z+900)});
+}
+lay();new ResizeObserver(lay).observe(ring.parentNode);
+if(!calm){const rio=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;rio.disconnect();const s=performance.now();(function f(n){rt=cl((n-s)/2600);lay();if(rt<1)requestAnimationFrame(f)})(s)},{threshold:.25});rio.observe(ring)}
+
+/* ===== الصورة المعلّقة ===== */
+let an=calm?0:.16,av=0,drag=false;const hg=$('hang');
+hg.addEventListener('pointerdown',e=>{drag=true;hg.setPointerCapture(e.pointerId);hg.style.cursor='grabbing'});
+hg.addEventListener('pointermove',e=>{if(!drag)return;const r=hg.getBoundingClientRect();an=cl(-Math.atan2(e.clientX-r.left-r.width/2,Math.max(90,e.clientY-r.top)),-.75,.75);av=0;$('sw').style.transform=`rotate(${an}rad)`});
+for(const v of['pointerup','pointercancel'])hg.addEventListener(v,()=>{drag=false;hg.style.cursor=''});
+const vis={};const vio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!vis[e.target.id]&&e.target===hg&&!calm)av+=1.1;vis[e.target.id]=e.isIntersecting}));vio.observe(hg);vio.observe(glass);
+
+/* ===== شرار أحمر + حلقة الحركة ===== */
+const cv=$('dust'),cx=cv.getContext('2d'),sp=document.createElement('canvas');sp.width=sp.height=64;{const c=sp.getContext('2d'),g=c.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'#ff3a44');g.addColorStop(.25,'#f0101c');g.addColorStop(1,'#f0101c00');c.fillStyle=g;c.fillRect(0,0,64,64)}
+const D=Array.from({length:34},(_,i)=>({x:Math.random(),y:Math.random(),r:i<4?90+Math.random()*120:3+Math.random()*9,v:.004+Math.random()*.012,p:Math.random()*6}));
+let w=0,h=0;const size=()=>{w=cv.width=innerWidth;h=cv.height=innerHeight};size();addEventListener('resize',size);
+function dust(t){cx.clearRect(0,0,w,h);for(const d of D){const y=(((d.y-t*d.v)%1)+1)%1,x=d.x+Math.sin(t*.3+d.p)*.02;cx.globalAlpha=d.r>50?.16:.75;cx.drawImage(sp,x*w-d.r,y*(h+80)-40-d.r,d.r*2,d.r*2)}}
+if(calm)dust(0);
+else{let pt=0;(function loop(n){const dt=Math.min(.04,(n-pt)/1000);pt=n;
+  if(done||calm){dust(n/1000);
+    if(vis.glass&&crack>=1&&Math.abs(tx-mx)+Math.abs(ty-my)>.002){mx+=(tx-mx)*.08;my+=(ty-my)*.08;shards()}
+    if(vis.hang&&!drag){av+=(-11*Math.sin(an)-.9*av)*dt;an+=av*dt;$('sw').style.transform=`rotate(${an}rad)`}}
+  requestAnimationFrame(loop)})(0)}
+
+/* ===== التواصل ===== */
+$('send').textContent=CONTACT.whatsapp?'أرسل على واتساب':'انسخ الرسالة';
+$('f').addEventListener('submit',async e=>{e.preventDefault();
+  const s=`السلام عليكم OSO، معك ${$('nm').value.trim()}\nالصفحة: ${$('pgl').value.trim()||'ما عندي صفحة للحين'}\nالخدمة: ${$('srv').value}\n${$('tx').value.trim()}`.trim(),m=$('msg');
+  if(CONTACT.whatsapp){m.textContent='رسالتك جاهزة: ';const a=document.createElement('a');a.href=`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(s)}`;a.target='_blank';a.rel='noopener';a.textContent='افتح واتساب';m.append(a);a.click();return}
+  try{await navigator.clipboard.writeText(s);m.textContent='انتسخت الرسالة. الصقها في محادثة OSO.'}catch{m.textContent=s;m.style.whiteSpace='pre-line'}
+});
+}
+</script>
+</body>
+</html>
