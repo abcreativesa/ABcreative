@@ -230,7 +230,7 @@ footer p{padding:0 20px 14px}
 <script>
 {
 /* ===== عدّل هنا: بيانات التواصل ===== */
-const CONTACT={whatsapp:'',links:[]}; // مثال: whatsapp:'9665xxxxxxxx', links:[['إنستقرام','https://instagram.com/...']]
+const CONTACT={whatsapp:'249100100818',links:[]}; // مثال: whatsapp:'9665xxxxxxxx', links:[['إنستقرام','https://instagram.com/...']]
 
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2,out=t=>1-((1-t)**3);
@@ -244,7 +244,7 @@ const levelsEn=[['Set up the page','A clear identity, a bio that explains, and a
 const workEn=[['c1','Reels and short video','Idea, shoot, publish'],['c2','Page growth','A monthly growth plan'],['c3','Engagement and replies','Comments and messages'],['c4','Editing','Cuts, rhythm, captions'],['c5','Video production','From script to export'],['c6','Ad campaign','Message and audience']];
 const servicesEn=[['Page growth','A growth plan that starts from where the page is now: what works, what to stop, and what to post each week. We review the numbers and adjust.'],['Page management','A posting schedule, captions, designs and stories, with daily follow-up so the page never goes quiet.'],['Engagement','Replies to comments and messages, plus ideas that get people taking part: questions, polls and contests.'],['Video creation','Short ideas and scripts made for each platform, from the first shot to the finished video.'],['Editing','Cuts, music, on-screen text and effects, paced so viewers stay to the end.']];
 const skillsEn=[['Content planning','Topics and dates for the month'],['Caption writing','A strong opening, a clear next step'],['Community care','Comments, messages and replies'],['Reels and Shorts','One short, clear idea'],['Video editing','Cuts, sound and text'],['Paid ads','Audience, budget and message'],['Reading the numbers','What to repeat, what to stop'],['Page identity','One consistent look and tone']];
-const EN={say:'Digital marketer',skip:'Skip',n1:'Growth',n2:'Work',n3:'About OSO',n4:'Services',n5:'Skills',n6:'Contact me',sub:'Digital marketer',c1:'See the work',c2:'Grow my page',
+const EN={wa1:'WhatsApp',say:'Digital marketer',skip:'Skip',n1:'Growth',n2:'Work',n3:'About OSO',n4:'Services',n5:'Skills',n6:'Contact me',sub:'Digital marketer',c1:'See the work',c2:'Grow my page',
 g1:'Pages grow by plan, not by luck',g2:'Tap each stage and watch what changes on the page.',g3:'Your page',g4:'followers',g5:'Illustrative numbers, not client results.',
 w1:'Work',w2:'Six things every page I handle goes through.',w3:'Illustrations of the type of work, to be replaced with OSO’s real projects.',
 a1:'Who is OSO?',a2:'A marketer who runs your page from start to finish. He plans the content, turns the idea into video, edits it, posts it, and stays with your audience in the comments and messages.',a3:'The goal is simple: a page that grows, and people who engage because they want to.',
@@ -252,7 +252,7 @@ s1:'Services',s2:'Take one service, or hand over the whole page.',k1:'Skills',k2
 f1:'Name',f2:'Page link or name',f3:'Service',f4:'What do you need?',
 chips:['Engagement','Page management','Video creation','Editing','Page growth'],order:'Request this',all:'The whole page',copy:'Copy message',wa:'Send on WhatsApp',ready:'Your message is ready: ',open:'Open WhatsApp',copied:'Message copied. Paste it in your chat with OSO.',title:'OSO | Digital marketer',drag:'Drag the photo',alt:'Cinema camera lens engraved with OSO'};
 const AR={chips:['رفع التفاعل','إدارة الصفحات','صناعة الفيديو','المونتاج','تكبير الصفحات'],order:'اطلب الخدمة',all:'الصفحة كاملة',copy:'انسخ الرسالة',wa:'أرسل على واتساب',ready:'رسالتك جاهزة: ',open:'افتح واتساب',copied:'انتسخت الرسالة. الصقها في محادثة OSO.',title:document.title,drag:'اسحب الصورة',alt:'عدسة كاميرا سينمائية مكتوب عليها OSO'};
-document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
+AR.wa1='واتساب';document.querySelectorAll('[data-t]').forEach(e=>AR[e.dataset.t]=e.textContent);
 let lang='ar',L=AR,levels=levelsAr,work=workAr,services=servicesAr,skills=skillsAr,cur=0;
 const m1=['Instagram','TikTok','Snapchat','YouTube','Facebook','X'],m2=['CapCut','Premiere Pro','After Effects','Photoshop','Canva','Meta Ads'];
 
@@ -268,7 +268,7 @@ $('send').textContent=CONTACT.whatsapp?L.wa:L.copy;$('hang').title=L.drag;$('han
 }
 fill();
 for(const [id,a] of [['m1',m1],['m2',m2]]){const h=[...a,...a].map(x=>`<span>${x}</span>`).join('');$(id).innerHTML=h+h}
-$('soc').innerHTML=CONTACT.links.map(l=>`<a class="btn ghost" href="${l[1]}">${l[0]}</a>`).join('');
+$('soc').innerHTML=(CONTACT.whatsapp?`<a class="btn" href="https://wa.me/${CONTACT.whatsapp}" target="_blank" rel="noopener" data-t="wa1">واتساب</a><a class="btn ghost" href="tel:+${CONTACT.whatsapp}" dir="ltr">+249 100 100 818</a>`:'')+CONTACT.links.map(l=>`<a class="btn ghost" href="${l[1]}">${l[0]}</a>`).join('');
 $('sv').addEventListener('click',e=>{const s=e.target.dataset?.s;if(s)$('srv').selectedIndex=+s});
 
 /* ===== الزجاج المكسور ===== */
