@@ -12,6 +12,15 @@
  "works": [
   {
    "type": "video",
+   "cat": "motion",
+   "src": "v/n17.mp4",
+   "poster": "v/n17.jpg",
+   "isNew": true,
+   "id": "w87",
+   "addedAt": "2026-12-28T19:21:00Z"
+  },
+  {
+   "type": "video",
    "cat": "fashion",
    "src": "v/n16.mp4",
    "poster": "v/n16.jpg",
